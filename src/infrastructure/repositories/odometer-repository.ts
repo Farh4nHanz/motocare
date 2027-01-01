@@ -1,14 +1,15 @@
-import { ValidationError } from "@/domain/validators/common";
+import type { OdometerLog } from "@/domain/entities/odometer-log";
 import type { MotoCareDatabase } from "@/infrastructure/database/db";
 
-export async function loadOdometerContext(
-	db: MotoCareDatabase,
-	motorcycleId: string,
-) {
-	const motorcycle = await db.motorcycles.get(motorcycleId);
-	if (!motorcycle) {
-		throw new ValidationError("motorcycleId", "Motor tidak ditemukan");
-	}
-	const logs = await db.odometerLogs.where({ motorcycleId }).toArray();
-	return { motorcycle, logs };
+export function createOdometerRepository(db: MotoCareDatabase) {
+	return {
+		findById: (id: OdometerLog["id"]) => db.odometerLogs.get(id),
+		listByMotorcycle: (motorcycleId: OdometerLog["motorcycleId"]) =>
+			db.odometerLogs.where({ motorcycleId }).toArray(),
+		add: (log: OdometerLog) => db.odometerLogs.add(log),
+		voidByServiceRecord: (
+			serviceRecordId: NonNullable<OdometerLog["serviceRecordId"]>,
+			voidedAt: string,
+		) => db.odometerLogs.where({ serviceRecordId }).modify({ voidedAt }),
+	};
 }

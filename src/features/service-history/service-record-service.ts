@@ -3,8 +3,12 @@ import type { ServiceItem } from "@/domain/entities/service-item";
 import type { ServiceRecord } from "@/domain/entities/service-record";
 import { assertWholeNumber, ValidationError } from "@/domain/validators/common";
 import { assertChronological } from "@/domain/validators/odometer";
+import { loadOdometerContext } from "@/features/odometer/load-odometer-context";
 import type { MotoCareDatabase } from "@/infrastructure/database/db";
-import { loadOdometerContext } from "@/infrastructure/repositories/odometer-repository";
+import { createComponentRepository } from "@/infrastructure/repositories/component-repository";
+import { createMaintenanceRuleRepository } from "@/infrastructure/repositories/maintenance-rule-repository";
+import { createOdometerRepository } from "@/infrastructure/repositories/odometer-repository";
+import { createServiceRecordRepository } from "@/infrastructure/repositories/service-record-repository";
 
 export interface NewServiceRecord {
 	motorcycleId: string;
@@ -20,6 +24,10 @@ export interface NewServiceRecord {
 }
 
 export function createServiceRecordService(db: MotoCareDatabase) {
+	const components = createComponentRepository(db);
+	const rules = createMaintenanceRuleRepository(db);
+	const odometerLogs = createOdometerRepository(db);
+	const serviceRecords = createServiceRecordRepository(db);
 	const tables = [
 		db.motorcycles,
 		db.components,
@@ -34,12 +42,12 @@ export function createServiceRecordService(db: MotoCareDatabase) {
 		item: NewServiceRecord["items"][number],
 	) {
 		assertWholeNumber("partCost", item.partCost);
-		const component = await db.components.get(item.componentId);
+		const component = await components.findById(item.componentId);
 		if (component?.motorcycleId !== motorcycleId) {
 			throw new ValidationError("componentId", "Komponen tidak valid");
 		}
 		if (!item.maintenanceRuleId) return;
-		const rule = await db.maintenanceRules.get(item.maintenanceRuleId);
+		const rule = await rules.findById(item.maintenanceRuleId);
 		if (rule?.componentId !== item.componentId) {
 			throw new ValidationError("maintenanceRuleId", "Aturan tidak valid");
 		}
@@ -83,8 +91,8 @@ export function createServiceRecordService(db: MotoCareDatabase) {
 					serviceRecordId: record.id,
 					createdAt: now,
 				};
-				await db.serviceRecords.add(record);
-				await db.serviceItems.bulkAdd(
+				await serviceRecords.add(record);
+				await serviceRecords.addItems(
 					items.map((item) => ({
 						...item,
 						id: crypto.randomUUID(),
@@ -92,14 +100,14 @@ export function createServiceRecordService(db: MotoCareDatabase) {
 						createdAt: now,
 					})),
 				);
-				await db.odometerLogs.add(log);
+				await odometerLogs.add(log);
 				return record;
 			});
 		},
 
 		cancel(recordId: string, cancelReason?: string): Promise<void> {
 			return db.transaction("rw", tables, async () => {
-				const record = await db.serviceRecords.get(recordId);
+				const record = await serviceRecords.findById(recordId);
 				if (!record || record.canceledAt) {
 					throw new ValidationError(
 						"recordId",
@@ -107,14 +115,12 @@ export function createServiceRecordService(db: MotoCareDatabase) {
 					);
 				}
 				const now = new Date().toISOString();
-				await db.serviceRecords.update(recordId, {
+				await serviceRecords.update(recordId, {
 					canceledAt: now,
 					cancelReason,
 					updatedAt: now,
 				});
-				await db.odometerLogs
-					.where({ serviceRecordId: recordId })
-					.modify({ voidedAt: now });
+				await odometerLogs.voidByServiceRecord(recordId, now);
 			});
 		},
 	};

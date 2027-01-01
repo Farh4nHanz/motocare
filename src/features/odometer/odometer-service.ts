@@ -6,7 +6,8 @@ import {
 	currentReading,
 } from "@/domain/validators/odometer";
 import type { MotoCareDatabase } from "@/infrastructure/database/db";
-import { loadOdometerContext } from "@/infrastructure/repositories/odometer-repository";
+import { createOdometerRepository } from "@/infrastructure/repositories/odometer-repository";
+import { loadOdometerContext } from "./load-odometer-context";
 
 interface ReadingInput {
 	motorcycleId: string;
@@ -16,6 +17,7 @@ interface ReadingInput {
 }
 
 export function createOdometerService(db: MotoCareDatabase) {
+	const odometerLogs = createOdometerRepository(db);
 	const tables = [db.motorcycles, db.odometerLogs];
 
 	return {
@@ -37,7 +39,7 @@ export function createOdometerService(db: MotoCareDatabase) {
 					source: "manual",
 					createdAt: new Date().toISOString(),
 				};
-				await db.odometerLogs.add(log);
+				await odometerLogs.add(log);
 				return log;
 			});
 		},
@@ -51,7 +53,7 @@ export function createOdometerService(db: MotoCareDatabase) {
 			},
 		): Promise<OdometerLog> {
 			return db.transaction("rw", tables, async () => {
-				const target = await db.odometerLogs.get(logId);
+				const target = await odometerLogs.findById(logId);
 				if (!target) {
 					throw new ValidationError("logId", "Catatan tidak ditemukan");
 				}
@@ -81,7 +83,7 @@ export function createOdometerService(db: MotoCareDatabase) {
 					activeLogs(logs).filter((item) => item.id !== logId),
 					log,
 				);
-				await db.odometerLogs.add(log);
+				await odometerLogs.add(log);
 				return log;
 			});
 		},

@@ -6,6 +6,10 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.5.1
+
+- Komponen shadcn pindah dari Radix UI ke Base UI (style `base-nova`).
+
 ## 0.5.0
 
 - Form data motor (onboarding).

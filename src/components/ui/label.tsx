@@ -1,13 +1,10 @@
-import { Label as LabelPrimitive } from "radix-ui";
-import type * as React from "react";
+/** biome-ignore-all lint/a11y/noLabelWithoutControl: reusable component */
 import { cn } from "cn";
+import type * as React from "react";
 
-function Label({
-	className,
-	...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+function Label({ className, ...props }: React.ComponentProps<"label">) {
 	return (
-		<LabelPrimitive.Root
+		<label
 			data-slot="label"
 			className={cn(
 				"gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed",

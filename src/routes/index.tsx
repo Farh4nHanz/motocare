@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import { useActiveMotorcycle } from "@/features/dashboard/use-active-motorcycle";
 import { OnboardingForm } from "@/features/motorcycle/onboarding-form";
 
@@ -25,12 +26,15 @@ function Dashboard() {
 					{current.odometer.toLocaleString("id-ID")} km
 				</p>
 				<p className="text-sm">Dibaca {current.readingDate}</p>
-				<Button
-					asChild
-					className="h-11 w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+				<Link
+					to="/odometer"
+					className={cn(
+						buttonVariants(),
+						"h-11 w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90",
+					)}
 				>
-					<Link to="/odometer">Perbarui odometer</Link>
-				</Button>
+					Perbarui odometer
+				</Link>
 			</section>
 		</div>
 	);

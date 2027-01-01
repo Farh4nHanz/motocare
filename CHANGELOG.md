@@ -6,6 +6,10 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.4.0
+
+- Maintenance Calculation Engine: anchor, jadwal berikutnya, dan status.
+
 ## 0.3.1
 
 - Semua akses tabel dipindah ke repository; perilaku tidak berubah.

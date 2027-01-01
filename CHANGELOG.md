@@ -6,6 +6,12 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.2.0
+
+- Tujuh entity domain dan skema Dexie versi 1.
+- Pengaturan default saat database dibuat.
+- Integration test database.
+
 ## 0.1.1
 
 - Package manager beralih dari npm ke Bun.

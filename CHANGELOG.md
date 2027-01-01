@@ -6,6 +6,12 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.3.0
+
+- Validasi kronologis odometer dan koreksi append-only.
+- Simpan dan batalkan servis beserta log odometer dalam satu transaksi.
+- Validasi relasi komponen, aturan, tindakan, dan biaya.
+
 ## 0.2.0
 
 - Tujuh entity domain dan skema Dexie versi 1.

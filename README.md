@@ -3,10 +3,10 @@
 PWA pencatatan perawatan motor. Spesifikasi: `docs/PRD.md`.
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
-Rilis: perbarui `CHANGELOG.md`, lalu `npm version patch|minor|major`.
+Rilis: perbarui `CHANGELOG.md`, lalu `bun pm version patch|minor|major`.

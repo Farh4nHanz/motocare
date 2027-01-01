@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './../routes/__root'
 import { Route as IndexRouteImport } from './../routes/index'
 import { Route as MaintenanceRouteImport } from './../routes/maintenance'
+import { Route as OdometerRouteImport } from './../routes/odometer'
 import { Route as ServiceHistoryRouteImport } from './../routes/service-history'
 import { Route as SettingsRouteImport } from './../routes/settings'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const MaintenanceRoute = MaintenanceRouteImport.update({
   id: '/maintenance',
   path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OdometerRoute = OdometerRouteImport.update({
+  id: '/odometer',
+  path: '/odometer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceHistoryRoute = ServiceHistoryRouteImport.update({
@@ -38,12 +44,14 @@ const SettingsRoute = SettingsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/maintenance': typeof MaintenanceRoute
+  '/odometer': typeof OdometerRoute
   '/service-history': typeof ServiceHistoryRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/maintenance': typeof MaintenanceRoute
+  '/odometer': typeof OdometerRoute
   '/service-history': typeof ServiceHistoryRoute
   '/settings': typeof SettingsRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/maintenance': typeof MaintenanceRoute
+  '/odometer': typeof OdometerRoute
   '/service-history': typeof ServiceHistoryRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/maintenance' | '/service-history' | '/settings'
+  fullPaths:
+    '/' | '/maintenance' | '/odometer' | '/service-history' | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/maintenance' | '/service-history' | '/settings'
-  id: '__root__' | '/' | '/maintenance' | '/service-history' | '/settings'
+  to: '/' | '/maintenance' | '/odometer' | '/service-history' | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/maintenance'
+    | '/odometer'
+    | '/service-history'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MaintenanceRoute: typeof MaintenanceRoute
+  OdometerRoute: typeof OdometerRoute
   ServiceHistoryRoute: typeof ServiceHistoryRoute
   SettingsRoute: typeof SettingsRoute
 }
@@ -83,6 +100,13 @@ declare module '@tanstack/react-router' {
       path: '/maintenance'
       fullPath: '/maintenance'
       preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/odometer': {
+      id: '/odometer'
+      path: '/odometer'
+      fullPath: '/odometer'
+      preLoaderRoute: typeof OdometerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service-history': {
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MaintenanceRoute: MaintenanceRoute,
+  OdometerRoute: OdometerRoute,
   ServiceHistoryRoute: ServiceHistoryRoute,
   SettingsRoute: SettingsRoute,
 }

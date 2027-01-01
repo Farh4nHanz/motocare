@@ -5,6 +5,10 @@
 	--background: #ffffff;
 	--foreground: #0a0a0a;
 	--card: #ffffff;
+	--input: #e5e5e5;
+	--ring: #1447e6;
+	--muted: #f5f5f5;
+	--secondary-foreground: #171717;
 	--primary: #1447e6;
 	--primary-foreground: #eff6ff;
 	--secondary: #f5f5f5;
@@ -22,6 +26,10 @@
 		--background: #0a0a0a;
 		--foreground: #fafafa;
 		--card: #171717;
+		--input: #404040;
+		--ring: #2b7fff;
+		--muted: #262626;
+		--secondary-foreground: #fafafa;
 		--primary: #193cb8;
 		--primary-foreground: #eff6ff;
 		--secondary: #262626;
@@ -40,6 +48,11 @@
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--radius-md: calc(var(--radius) - 2px);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
 	--color-secondary: var(--secondary);

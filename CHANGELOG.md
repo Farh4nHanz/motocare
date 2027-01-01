@@ -12,6 +12,7 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - Form dan riwayat odometer, kartu odometer di Beranda.
 - Komponen Button, Input, dan Label dari shadcn/ui.
 - Validasi odometer tidak boleh minus.
+- Migrasi dependensi tailwind-merge dan clsx ke cn.
 
 ## 0.4.0
 

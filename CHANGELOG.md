@@ -1,0 +1,13 @@
+# Changelog
+
+Format versi: MAJOR.MINOR.PATCH (SemVer).
+
+- PATCH: perbaikan bug atau penyesuaian kecil.
+- MINOR: fitur atau layar baru.
+- MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
+
+## 0.1.0
+
+- Fondasi proyek: Vite, React, TypeScript, Tailwind, konfigurasi shadcn (tema Blue).
+- Routing TanStack Router dan navigasi bawah.
+- `addMonths` beserta unit test.

@@ -6,11 +6,14 @@ import { defineConfig } from "vite";
 import pkg from "./package.json";
 
 export default defineConfig({
-  plugins: [
-    tanstackRouter({ target: "react", generatedRouteTree: "./src/app/routeTree.gen.ts" }),
-    react(),
-    tailwindcss(),
-  ],
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
-  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+	plugins: [
+		tanstackRouter({
+			target: "react",
+			generatedRouteTree: "./src/app/routeTree.gen.ts",
+		}),
+		react(),
+		tailwindcss(),
+	],
+	define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+	resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
 });

@@ -28,3 +28,28 @@ export const motorcycleSchema = z.object({
 });
 
 export const readingSchema = z.object({ odometer: km, readingDate: date });
+
+const optionalNumber = z
+	.string()
+	.regex(/^\d*$/, "Isi angka bulat, minimal 0")
+	.transform((value) => (value === "" ? undefined : Number(value)));
+
+export const ruleSchema = z.object({
+	componentName: text("Nama komponen"),
+	category: z.enum([
+		"engine",
+		"transmission",
+		"braking",
+		"electrical",
+		"tires",
+		"other",
+	]),
+	actionType: z.enum(["inspect", "clean", "adjust", "replace"]),
+	intervalKm: optionalNumber,
+	intervalMonths: optionalNumber,
+	firstDueKm: optionalNumber,
+	firstDueDate: z
+		.string()
+		.transform((value) => (value === "" ? undefined : value)),
+	document: text("Sumber"),
+});

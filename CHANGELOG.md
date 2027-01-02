@@ -6,6 +6,11 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.6.0
+
+- Halaman Perawatan: tambah komponen dan aturan, status dari engine, tab Perlu perhatian.
+- `lib/utils.ts` me-re-export `cn`.
+
 ## 0.5.1
 
 - Komponen shadcn pindah dari Radix UI ke Base UI (style `base-nova`).

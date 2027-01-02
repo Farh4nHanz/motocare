@@ -19,11 +19,11 @@ export function FormField({ label, error, ...props }: FormFieldProps) {
 				aria-describedby={error ? `${id}-error` : undefined}
 				{...props}
 			/>
-			{error && (
+			{error ? (
 				<p id={`${id}-error`} className="text-destructive text-xs">
 					{error}
 				</p>
-			)}
+			) : null}
 		</div>
 	);
 }

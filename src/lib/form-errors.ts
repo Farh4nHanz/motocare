@@ -5,7 +5,7 @@ export type FormErrors = Record<string, string>;
 
 export const fromZod = (error: z.ZodError): FormErrors =>
 	Object.fromEntries(
-		error.issues.map((issue) => [String(issue.path[0]), issue.message]),
+		error.issues.map((issue) => [issue.path.join("."), issue.message]),
 	);
 
 export const fromThrown = (error: unknown): FormErrors =>

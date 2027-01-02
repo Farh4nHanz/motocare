@@ -53,3 +53,25 @@ export const ruleSchema = z.object({
 		.transform((value) => (value === "" ? undefined : value)),
 	document: text("Sumber"),
 });
+
+const rupiah = z
+	.string()
+	.regex(/^\d*$/, "Isi angka Rupiah tanpa titik, minimal 0")
+	.transform(Number);
+
+export const serviceSchema = z.object({
+	serviceDate: date,
+	odometer: km,
+	serviceLocation: z.string().trim(),
+	laborCost: rupiah,
+	notes: z.string().trim(),
+	items: z
+		.array(
+			z.object({
+				componentId: z.string().min(1, "Pilih komponen"),
+				actionType: z.enum(["inspect", "clean", "adjust", "replace"]),
+				partCost: rupiah,
+			}),
+		)
+		.min(1, "Minimal satu item"),
+});

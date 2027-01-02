@@ -6,6 +6,11 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.7.0
+
+- Form Catat Servis dengan beberapa item, ditautkan ke aturan aktif.
+- Halaman Riwayat: total biaya, filter komponen, dan pembatalan dengan konfirmasi.
+
 ## 0.6.0
 
 - Halaman Perawatan: tambah komponen dan aturan, status dari engine, tab Perlu perhatian.

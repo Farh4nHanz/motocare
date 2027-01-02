@@ -1,3 +1,4 @@
+import { recordTotal } from "@/domain/calculations/cost";
 import type { OdometerLog } from "@/domain/entities/odometer-log";
 import type { ServiceItem } from "@/domain/entities/service-item";
 import type { ServiceRecord } from "@/domain/entities/service-record";
@@ -103,6 +104,32 @@ export function createServiceRecordService(db: MotoCareDatabase) {
 				await odometerLogs.add(log);
 				return record;
 			});
+		},
+
+		/** Riwayat terbaru lebih dulu, lengkap dengan item dan total. */
+		async list(motorcycleId: ServiceRecord["motorcycleId"]) {
+			const parts = await components.listByMotorcycle(motorcycleId);
+			const items = await serviceRecords.listItemsByComponents(
+				parts.map((part) => part.id),
+			);
+			const records = await serviceRecords.listByMotorcycle(motorcycleId);
+			return records
+				.sort(
+					(a, b) =>
+						b.serviceDate.localeCompare(a.serviceDate) ||
+						b.odometer - a.odometer,
+				)
+				.map((record) => ({
+					record,
+					total: recordTotal(record, items),
+					items: items
+						.filter((item) => item.serviceRecordId === record.id)
+						.map((item) => ({
+							...item,
+							componentName:
+								parts.find((part) => part.id === item.componentId)?.name ?? "-",
+						})),
+				}));
 		},
 
 		cancel(recordId: string, cancelReason?: string): Promise<void> {

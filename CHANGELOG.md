@@ -6,6 +6,11 @@ Format versi: MAJOR.MINOR.PATCH (SemVer).
 - MINOR: fitur atau layar baru.
 - MAJOR: perubahan yang tidak kompatibel (mis. format data/backup). 1.0.0 = MVP lengkap.
 
+## 0.8.0
+
+- Halaman Setelan: data kendaraan, ambang pengingat, dan versi aplikasi.
+- Ekspor, impor, dan pemulihan data JSON.
+
 ## 0.7.0
 
 - Form Catat Servis dengan beberapa item, ditautkan ke aturan aktif.
